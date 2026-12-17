@@ -1,0 +1,4 @@
+{"dt": 0.23, "t": "2026-12-16T12:31:52+00:00", "kind": "step", "msg": "Validate the restored data before anyone uses it."}
+{"dt": 0.63, "t": "2026-12-16T12:31:53+00:00", "kind": "ok", "msg": "744 records, 0 encrypted, ransom note present: no"}
+{"dt": 0.63, "t": "2026-12-16T12:31:53+00:00", "kind": "ok", "msg": "Last record 46 s before the attack · data lost: 0 min 46 s"}
+{"dt": 0.63, "t": "2026-12-16T12:31:53+00:00", "kind": "metric", "msg": "{\"rpo_seconds\": 46}"}

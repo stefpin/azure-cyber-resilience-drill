@@ -1,0 +1,10 @@
+{"dt": 3.81, "t": "2026-12-16T12:24:41+00:00", "kind": "info", "msg": "Clean-room database: Provisioning (0 min 3 s)"}
+{"dt": 26.97, "t": "2026-12-16T12:25:04+00:00", "kind": "info", "msg": "Clean-room database: Provisioning (0 min 26 s)"}
+{"dt": 49.99, "t": "2026-12-16T12:25:27+00:00", "kind": "info", "msg": "Clean-room database: Provisioning (0 min 49 s)"}
+{"dt": 73.12, "t": "2026-12-16T12:25:50+00:00", "kind": "info", "msg": "Clean-room database: Provisioning (1 min 12 s)"}
+{"dt": 96.42, "t": "2026-12-16T12:26:14+00:00", "kind": "info", "msg": "Clean-room database: Provisioning (1 min 36 s)"}
+{"dt": 119.76, "t": "2026-12-16T12:26:37+00:00", "kind": "info", "msg": "Clean-room database: Provisioning (1 min 59 s)"}
+{"dt": 143.22, "t": "2026-12-16T12:27:00+00:00", "kind": "info", "msg": "Clean-room database: Provisioning (2 min 23 s)"}
+{"dt": 166.64, "t": "2026-12-16T12:27:24+00:00", "kind": "info", "msg": "Clean-room database: Provisioning (2 min 46 s)"}
+{"dt": 189.78, "t": "2026-12-16T12:27:47+00:00", "kind": "info", "msg": "Clean-room database: Ready (3 min 9 s)"}
+{"dt": 404.52, "t": "2026-12-16T12:31:22+00:00", "kind": "ok", "msg": "Clean-room database is ready"}

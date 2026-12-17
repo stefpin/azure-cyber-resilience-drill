@@ -1,0 +1,11 @@
+{"dt": 0.22, "t": "2026-12-16T13:24:31+00:00", "kind": "step", "msg": "Simulate a region outage: Jakarta goes dark, Singapore takes over."}
+{"dt": 5.28, "t": "2026-12-16T13:24:36+00:00", "kind": "ok", "msg": "Jakarta web tier stopped (simulated outage)"}
+{"dt": 5.28, "t": "2026-12-16T13:24:36+00:00", "kind": "info", "msg": "Promoting the Singapore replica to a read-write server (about 2 minutes)…"}
+{"dt": 21.5, "t": "2026-12-16T13:24:52+00:00", "kind": "info", "msg": "Front Door is moving users to Singapore…"}
+{"dt": 47.84, "t": "2026-12-16T13:25:18+00:00", "kind": "info", "msg": "Front Door serves ESG Portal from Southeast Asia - Singapore (DR) (read-only: reports readable, new entries paused)"}
+{"dt": 67.02, "t": "2026-12-16T13:25:37+00:00", "kind": "info", "msg": "Front Door is moving users to Singapore…"}
+{"dt": 73.52, "t": "2026-12-16T13:25:44+00:00", "kind": "info", "msg": "Front Door serves ESG Portal from Southeast Asia - Singapore (DR) (read-only: reports readable, new entries paused)"}
+{"dt": 80.57, "t": "2026-12-16T13:25:51+00:00", "kind": "info", "msg": "Front Door serves ESG Portal from Southeast Asia - Singapore (DR) (read-write)"}
+{"dt": 138.25, "t": "2026-12-16T13:26:49+00:00", "kind": "ok", "msg": "Singapore replica promoted: it now accepts writes"}
+{"dt": 146.16, "t": "2026-12-16T13:26:56+00:00", "kind": "metric", "msg": "{\"failover_seconds\": 145}"}
+{"dt": 146.16, "t": "2026-12-16T13:26:56+00:00", "kind": "ok", "msg": "Users reach ESG Portal in Singapore through Front Door and new entries are saved there, after 2 min 25 s"}

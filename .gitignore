@@ -1,0 +1,16 @@
+# Private files created by the setup scripts (passwords, secrets, your subscription details) - never publish these
+.secrets/
+logs/
+app.zip
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# War room runtime data (your own drills). The sample drill and the golden replay recordings stay in the repository.
+warroom/state.json
+warroom/recordings/*.jsonl
+warroom/drills/*
+!warroom/drills/drill-00000000-000000-sample.json

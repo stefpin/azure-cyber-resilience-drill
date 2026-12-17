@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESG Portal · ESG &amp; Compliance Reporting (demo app)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#0A4364; --navy2:#062C42; --gold:#D6AC58; --goldd:#8C6A22; --ink:#212121; --muted:#5f6b75;
+          --ok:#2E7D4F; --bad:#B23A3A; --warn:#B7791F; --bg:#F4F6F8; --line:#D5DCE2; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'PT Sans', 'Segoe UI', sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:var(--navy); color:#fff; padding:12px 28px; display:flex; align-items:center; gap:18px; }
+  .brand-tile { background:#fff; border-radius:8px; padding:5px 10px; display:flex; align-items:center; height:58px; }
+  .brand-tile img { height:48px; display:block; }
+  .cobrand { margin-left:auto; display:flex; align-items:center; gap:14px; background:#fff; border-radius:8px; padding:0 16px; height:46px; }
+  .cobrand .ms { height:22px; display:block; }
+  .cobrand .sep { width:1px; height:26px; background:var(--line); }
+  .cobrand .az { display:flex; align-items:center; gap:8px; color:var(--navy); font-weight:700; font-size:14px; white-space:nowrap; }
+  .cobrand .az img { height:24px; display:block; }
+  header h1 { margin:0; font-size:24px; letter-spacing:.3px; }
+  header .sub { color:#cfe0ea; font-size:14px; }
+  .subbar { background:var(--navy2); color:#fff; padding:8px 28px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .pill { border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:5px 12px; font-size:13px; white-space:nowrap; }
+  .pill b { color:var(--gold); }
+  .demo { background:var(--gold); color:var(--navy2); font-weight:700; }
+  #banner { margin:18px 28px 0; padding:14px 18px; border-radius:6px; font-size:18px; font-weight:700; }
+  #banner.ok { background:#E7F3EC; color:var(--ok); border-left:6px solid var(--ok); }
+  #banner.bad { background:#FBEAEA; color:var(--bad); border-left:6px solid var(--bad); }
+  #banner.warn { background:#FFF4E0; color:var(--warn); border-left:6px solid var(--warn); }
+  main { padding:18px 28px 28px; display:grid; grid-template-columns: 2.1fr 1fr; gap:18px; }
+  .kpis { grid-column:1 / -1; display:grid; grid-template-columns:repeat(6, 1fr); gap:12px; }
+  .kpi { background:#fff; border-radius:6px; padding:12px 14px; border-top:4px solid var(--navy); }
+  .kpi .v { font-size:28px; font-weight:700; color:var(--navy); }
+  .kpi .l { font-size:13px; color:var(--muted); }
+  .kpi.gold { border-top-color:var(--gold); }
+  .card { background:#fff; border-radius:6px; padding:14px 16px; }
+  .card h2 { margin:0 0 10px; font-size:17px; color:var(--navy); display:flex; align-items:center; gap:10px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th { text-align:left; color:var(--muted); font-weight:700; border-bottom:2px solid var(--line); padding:6px 6px; }
+  td { border-bottom:1px solid #edf0f3; padding:6px 6px; vertical-align:top; }
+  tr.live td:first-child { border-left:3px solid var(--gold); }
+  tr.enc td { color:var(--bad); font-family:Consolas, monospace; font-size:12px; }
+  .tag { display:inline-block; padding:1px 7px; border-radius:4px; font-size:12px; font-weight:700; }
+  .HW { background:#FBF5E9; color:var(--goldd); } .NHW { background:#EDF3F7; color:var(--navy); } .ESG { background:#E7F3EC; color:var(--ok); }
+  .files { list-style:none; margin:0; padding:0; font-size:13.5px; max-height:470px; overflow:auto; }
+  .files li { display:flex; justify-content:space-between; gap:8px; padding:5px 0; border-bottom:1px solid #edf0f3; }
+  .files a { color:var(--navy); text-decoration:none; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .st { font-size:12px; font-weight:700; padding:1px 6px; border-radius:4px; }
+  .st.ok { background:#E7F3EC; color:var(--ok); } .st.bad { background:#FBEAEA; color:var(--bad); }
+  button { background:var(--navy); color:#fff; border:0; border-radius:5px; padding:8px 14px; font-family:inherit; font-size:14px; cursor:pointer; }
+  button:hover { background:var(--navy2); }
+  .muted { color:var(--muted); font-size:13px; }
+  footer { padding:0 28px 18px; color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand-tile"><img src="/static/brand/contoso-logo.png" alt="Contoso Mining (fictional company)"></div>
+  <div>
+    <h1>ESG Portal</h1>
+    <div class="sub">ESG &amp; Compliance Reporting · demo app for Contoso Mining, a fictional company</div>
+  </div>
+  <div class="cobrand" title="Microsoft Azure">
+    <span class="az">Powered by Microsoft Azure</span>
+  </div>
+</header>
+<div class="subbar">
+  <span class="pill demo">DEMO · synthetic data</span>
+  <span class="pill">Served from <b id="region">{{ region }}</b></span>
+  <span class="pill">Database <b id="dblabel">{{ db_label }}</b></span>
+</div>
+<div id="banner" class="warn">Checking records…</div>
+<main>
+  <section class="kpis">
+    <div class="kpi"><div class="v" id="k-total">–</div><div class="l">Compliance records</div></div>
+    <div class="kpi gold"><div class="v" id="k-hw">–</div><div class="l">HW (hazardous waste) entries</div></div>
+    <div class="kpi"><div class="v" id="k-nhw">–</div><div class="l">NHW (non-hazardous) entries</div></div>
+    <div class="kpi"><div class="v" id="k-esg">–</div><div class="l">ESG metric readings</div></div>
+    <div class="kpi gold"><div class="v" id="k-last">–</div><div class="l">Latest entry (WIB)</div></div>
+    <div class="kpi"><div class="v" id="k-files">–</div><div class="l">Evidence files · <span id="k-arch">–</span> archived</div></div>
+  </section>
+  <section class="card">
+    <h2>Latest compliance entries <span class="muted" id="instance"></span></h2>
+    <table><thead><tr><th>Time (WIB)</th><th>Type</th><th>Reference</th><th>Area</th><th>Description</th><th>Qty</th><th>Status</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="7" class="muted">Loading…</td></tr></tbody></table>
+  </section>
+  <section class="card">
+    <h2>Evidence documents <button id="report" style="margin-left:auto">Generate HW report</button></h2>
+    <ul class="files" id="files"><li class="muted">Loading…</li></ul>
+    <p class="muted" id="reportmsg"></p>
+  </section>
+</main>
+<footer>Synthetic demonstration data for a fictional company. Powered by Microsoft Azure · Indonesia Central and Southeast Asia.</footer>
+<script>
+const wib = (iso) => { if (!iso) return '–'; const d = new Date(iso); return new Date(d.getTime() + 7*3600e3).toISOString().substr(11, 8); };
+const wibDate = (iso) => { if (!iso) return ''; const d = new Date(new Date(iso).getTime() + 7*3600e3); return d.toISOString().substr(5, 5).replace('-', '/'); };
+async function j(u, o) { const r = await fetch(u, Object.assign({cache:'no-store'}, o||{})); return r.json(); }
+async function tick() {
+  try {
+    const s = await j('/api/status');
+    document.getElementById('region').textContent = s.region;
+    document.getElementById('dblabel').textContent = s.db.label + ' (' + s.db.host + ')';
+    document.getElementById('instance').textContent = 'instance ' + s.instance;
+    const b = document.getElementById('banner');
+    if (s.health === 'compromised') {
+      b.className = 'bad';
+      let what = [];
+      if (s.db.ransom || s.db.encrypted) what.push((s.db.encrypted || 0) + ' records encrypted, ransom note in database');
+      if (s.files.locked || s.files.ransom_note) what.push((s.files.locked || 0) + ' evidence files encrypted');
+      b.textContent = 'ATTACK DETECTED: ' + what.join(' · ') + '. Reports cannot be trusted.';
+    } else if (s.health === 'ok') {
+      b.className = 'ok';
+      b.textContent = 'All records verified · ' + (s.db.read_only ? 'read-only standby' : 'accepting new entries') + ' · ' + (s.archive.count || 0) + ' copies in the immutable archive';
+    } else {
+      b.className = 'warn';
+      b.textContent = 'Service degraded: ' + (s.db.error || s.files.error || 'checking');
+    }
+    const t = s.db.by_type || {};
+    document.getElementById('k-total').textContent = (s.db.records ?? '–').toLocaleString();
+    document.getElementById('k-hw').textContent = (t.HW ?? '–').toLocaleString();
+    document.getElementById('k-nhw').textContent = (t.NHW ?? '–').toLocaleString();
+    document.getElementById('k-esg').textContent = (t.ESG ?? '–').toLocaleString();
+    document.getElementById('k-last').textContent = wib(s.db.last_utc);
+    document.getElementById('k-files').textContent = s.files.ok ? (s.files.total - (s.files.locked||0)) + '/' + s.files.total : '–';
+    document.getElementById('k-arch').textContent = s.archive.ok ? s.archive.count : '–';
+  } catch (e) { const b = document.getElementById('banner'); b.className = 'warn'; b.textContent = 'Service unreachable'; }
+}
+async function rows() {
+  try {
+    const r = await j('/api/records?limit=14');
+    if (r.error) throw r.error;
+    document.getElementById('rows').innerHTML = r.map(x => {
+      const enc = x.description.startsWith('ENC::');
+      return `<tr class="${x.source === 'live' ? 'live' : ''} ${enc ? 'enc' : ''}"><td>${wibDate(x.created_utc)} ${wib(x.created_utc)}</td>` +
+        `<td><span class="tag ${x.report_type}">${x.report_type}</span></td><td>${x.ref_no}</td><td>${x.area}</td>` +
+        `<td>${enc ? x.description.substr(0, 46) + '…' : x.description}</td><td>${x.quantity.toLocaleString()} ${x.unit}</td><td>${x.status}</td></tr>`;
+    }).join('');
+  } catch (e) { document.getElementById('rows').innerHTML = '<tr><td colspan="7" class="muted">Records unavailable</td></tr>'; }
+}
+async function files() {
+  try {
+    const f = await j('/api/files');
+    if (f.error) throw f.error;
+    document.getElementById('files').innerHTML = f.slice(0, 40).map(x => {
+      const bad = x.name.endsWith('.locked') || x.name.endsWith('README-RESTORE-FILES.txt');
+      return `<li><a href="/files/${encodeURI(x.name)}" target="_blank">${x.name}</a><span class="st ${bad ? 'bad' : 'ok'}">${bad ? 'ENCRYPTED' : 'OK'}</span></li>`;
+    }).join('') || '<li class="muted">No files</li>';
+  } catch (e) { document.getElementById('files').innerHTML = '<li class="muted">Files unavailable</li>'; }
+}
+document.getElementById('report').onclick = async () => {
+  const m = document.getElementById('reportmsg'); m.textContent = 'Generating…';
+  try { const r = await j('/api/report', {method:'POST'}); m.textContent = r.error ? 'Report failed: ' + r.error : `Created ${r.file} (${r.rows} rows)` + (r.archived ? ' and archived (immutable).' : '.'); files(); }
+  catch (e) { m.textContent = 'Report failed'; }
+};
+tick(); rows(); files();
+setInterval(tick, 3000); setInterval(rows, 5000); setInterval(files, 7000);
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{"dt": 0.34, "t": "2026-12-17T08:20:07+00:00", "kind": "step", "msg": "Reset the drill: production back on its own database, clean baseline, re-armed attacker, empty clean room."}
+{"dt": 14.88, "t": "2026-12-17T08:20:22+00:00", "kind": "ok", "msg": "ESG Portal (Jakarta) points at the production database again"}
+{"dt": 20.35, "t": "2026-12-17T08:20:27+00:00", "kind": "ok", "msg": "Attacker identity re-armed: Contributor on rg-crdemo-prod"}
+{"dt": 28.52, "t": "2026-12-17T08:20:35+00:00", "kind": "ok", "msg": "Attacker identity re-armed: Contributor on rg-crdemo-backup"}
+{"dt": 33.6, "t": "2026-12-17T08:20:41+00:00", "kind": "ok", "msg": "Attacker identity re-armed: Storage Blob Data Contributor on crdemofilesx7k2q"}
+{"dt": 39.51, "t": "2026-12-17T08:20:46+00:00", "kind": "ok", "msg": "Attacker identity re-armed: Storage Blob Data Contributor on crdemoarchx7k2q"}
+{"dt": 42.13, "t": "2026-12-17T08:20:49+00:00", "kind": "ok", "msg": "Deleted restored database crdemo-mysql-clean-142858"}
+{"dt": 50.69, "t": "2026-12-17T08:20:58+00:00", "kind": "ok", "msg": "Gateway server files restored to baseline: seeded 93 files in C:\\EvidenceData"}
+{"dt": 51.24, "t": "2026-12-17T08:20:58+00:00", "kind": "ok", "msg": "Baseline restored: 720 compliance records, 36 evidence files, archive day 2026-12-17"}
+{"dt": 57.72, "t": "2026-12-17T08:21:05+00:00", "kind": "ok", "msg": "Deleted restored server vm-gw01-clean"}
+{"dt": 101.55, "t": "2026-12-17T08:21:48+00:00", "kind": "ok", "msg": "Deleted 2 leftover disks and network cards"}
+{"dt": 101.55, "t": "2026-12-17T08:21:48+00:00", "kind": "step", "msg": "Reset complete in 1 min 41 s. Wait 5 minutes for the attacker's rights to propagate."}

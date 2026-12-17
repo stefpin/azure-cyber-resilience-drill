@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cyber Recovery War Room</title>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root { --navy:#0A4364; --navy2:#062C42; --navy3:#041E2E; --mid:#2B6488; --gold:#D6AC58; --gold2:#F0D9A6; --ice:#DCE6EE;
+        --ok:#3FB07A; --bad:#E05252; --warn:#E3A33B; --txt:#F3F6F8; --mut:#9DB3C4; }
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; background:var(--navy3); color:var(--txt); font-family:'PT Sans','Segoe UI',sans-serif; }
+body { display:flex; flex-direction:column; }
+header { display:flex; align-items:center; gap:16px; padding:10px 24px; background:var(--navy2); border-bottom:2px solid var(--gold); }
+header .brand-tile { background:#fff; border-radius:8px; padding:4px 9px; display:flex; align-items:center; height:56px; }
+header .brand-tile img { height:47px; display:block; }
+header .cobrand { display:flex; align-items:center; gap:12px; background:#fff; border-radius:8px; padding:0 14px; height:42px; }
+header .cobrand .ms { height:20px; display:block; }
+header .cobrand .sep { width:1px; height:24px; background:#D5DCE2; }
+header .cobrand .az { display:flex; align-items:center; gap:7px; color:var(--navy); font-weight:700; font-size:13.5px; white-space:nowrap; }
+header .cobrand .az img { height:22px; display:block; }
+header h1 { margin:0; font-size:26px; letter-spacing:.4px; }
+header .sub { color:var(--mut); font-size:15px; }
+header .right { margin-left:auto; display:flex; align-items:center; gap:14px; font-size:15px; }
+.badge { padding:4px 12px; border-radius:999px; font-weight:700; font-size:13px; letter-spacing:1px; }
+.live { background:var(--ok); color:#06301d; } .replay { background:var(--warn); color:#3a2500; }
+.clock { font-size:22px; font-weight:700; color:var(--gold); font-variant-numeric:tabular-nums; }
+.clocks { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; padding:14px 24px 6px; }
+.cl { background:var(--navy2); border-radius:8px; padding:12px 16px; border-left:5px solid var(--mid); }
+.cl .l { color:var(--mut); font-size:14px; text-transform:uppercase; letter-spacing:1.5px; font-weight:700; }
+.cl .v { font-size:38px; font-weight:700; font-variant-numeric:tabular-nums; margin-top:2px; }
+.cl .s { color:var(--mut); font-size:14px; }
+.cl.red { border-left-color:var(--bad); } .cl.gold { border-left-color:var(--gold); } .cl.green { border-left-color:var(--ok); }
+main { flex:1; display:grid; grid-template-columns: 1fr 1.55fr; gap:14px; padding:8px 24px; min-height:0; }
+.panel { background:var(--navy2); border-radius:8px; padding:12px 16px; display:flex; flex-direction:column; min-height:0; }
+.panel h2 { margin:0 0 10px; font-size:15px; color:var(--gold); text-transform:uppercase; letter-spacing:2px; }
+.svc { display:grid; grid-template-columns: 14px 1fr auto; gap:10px; align-items:center; padding:9px 10px; border-radius:6px; background:var(--navy); margin-bottom:7px; }
+.svc .dot { width:14px; height:14px; border-radius:50%; background:var(--mut); }
+.svc.ok .dot { background:var(--ok); } .svc.bad .dot { background:var(--bad); box-shadow:0 0 12px var(--bad); } .svc.warn .dot { background:var(--warn); }
+.svc .n { font-size:17px; font-weight:700; } .svc .d { color:var(--mut); font-size:13.5px; }
+.svc .st { font-weight:700; font-size:13px; letter-spacing:1px; }
+.svc.ok .st { color:var(--ok); } .svc.bad .st { color:var(--bad); } .svc.warn .st { color:var(--warn); }
+.tag { font-size:11px; color:var(--mut); border:1px solid #2c4a5e; border-radius:4px; padding:0 5px; margin-left:6px; font-weight:400; }
+.steps { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-bottom:10px; }
+.step { background:var(--navy); border-radius:6px; padding:8px 6px; text-align:center; border-top:4px solid #24465c; }
+.step .k { font-size:22px; font-weight:700; color:var(--mut); }
+.step .t { font-size:13.5px; color:var(--mut); font-weight:700; }
+.step.done { border-top-color:var(--ok); } .step.done .k, .step.done .t { color:var(--txt); }
+.step.cur { border-top-color:var(--gold); background:#0f3a55; } .step.cur .k { color:var(--gold); }
+#console { flex:1; overflow:auto; background:#03141f; border-radius:6px; padding:10px 12px; font-size:15.5px; line-height:1.45; min-height:0; }
+.ln { padding:2px 0; display:flex; gap:10px; }
+.ln .tm { color:#5d7890; font-variant-numeric:tabular-nums; min-width:70px; }
+.ln.attack .m { color:#FF8A8A; } .ln.blocked .m { color:#7FE0A8; font-weight:700; } .ln.ok .m { color:#9FE3BF; }
+.ln.warn .m { color:var(--warn); } .ln.step .m { color:var(--gold); font-weight:700; font-size:17px; } .ln.info .m { color:var(--ice); }
+.ln.blocked .m::before { content:'\25A0  '; color:var(--ok); } .ln.attack .m::before { content:'\25B2  '; color:var(--bad); }
+footer { display:flex; gap:8px; padding:10px 24px 14px; align-items:center; flex-wrap:wrap; }
+button { font-family:inherit; font-size:16px; font-weight:700; border:0; border-radius:6px; padding:11px 14px; cursor:pointer; background:var(--mid); color:#fff; }
+button.primary { background:var(--gold); color:var(--navy2); }
+button.danger { background:#8E2B2B; }
+button:disabled { opacity:.45; cursor:default; }
+button.small { font-size:13px; padding:7px 10px; background:#163c55; }
+.sp { flex:1; }
+.modal { position:fixed; inset:0; background:rgba(2,12,20,.78); display:none; align-items:center; justify-content:center; z-index:9; }
+.modal.on { display:flex; }
+.mbox { background:var(--navy2); border:2px solid var(--gold); border-radius:10px; padding:24px 28px; width:min(1100px, 92vw); }
+.mbox h3 { margin:0 0 6px; font-size:28px; } .mbox p { color:var(--mut); margin:0 0 18px; font-size:17px; }
+.pts { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.pt { background:var(--navy); border-radius:8px; padding:16px; cursor:pointer; border:2px solid transparent; }
+.pt:hover { border-color:var(--gold); }
+.pt .w { font-size:34px; font-weight:700; color:var(--gold); } .pt .lb { font-size:20px; font-weight:700; margin-top:4px; } .pt .nt { color:var(--mut); font-size:15px; margin-top:6px; }
+#ptmsg { margin-top:14px; font-size:18px; min-height:26px; }
+.bigmsg { font-size:16px; color:var(--mut); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand-tile"><img src="/static/brand/contoso-logo.png" alt="Contoso Mining (fictional company)"></div>
+  <div><h1>Cyber Recovery War Room</h1><div class="sub">Cyber-recovery drill · ESG Portal demo app on Microsoft Azure · synthetic data</div></div>
+  <div class="right">
+    <div class="cobrand" title="Microsoft Azure"><span class="az">Powered by Microsoft Azure</span></div>
+    <span id="mode" class="badge live">LIVE</span><span>WIB</span><span class="clock" id="now">--:--:--</span>
+  </div>
+</header>
+<section class="clocks">
+  <div class="cl red" id="c1"><div class="l">Time since attack</div><div class="v" id="since">—</div><div class="s" id="since-s">No attack yet</div></div>
+  <div class="cl gold"><div class="l">Data lost (RPO)</div><div class="v" id="rpo">—</div><div class="s" id="rpo-s">Measured from the last clean point</div></div>
+  <div class="cl"><div class="l">UU PDP report due</div><div class="v" id="pdp">72:00:00</div><div class="s">72-hour notification window</div></div>
+  <div class="cl green"><div class="l">Ransom</div><div class="v" id="ransom">US$0</div><div class="s" id="ransom-s">Nothing demanded yet</div></div>
+</section>
+<main>
+  <section class="panel">
+    <h2>Business services</h2>
+    <div id="services"></div>
+    <div class="bigmsg" id="blocked"></div>
+  </section>
+  <section class="panel">
+    <h2>Recovery path</h2>
+    <div class="steps" id="steps"></div>
+    <div id="console"></div>
+  </section>
+</main>
+<footer>
+  <button class="danger" id="b-attack">1 · Attack</button>
+  <button class="danger" id="b-destroy">2 · Destroy the backups</button>
+  <button id="b-contain">3 · Contain</button>
+  <button class="primary" id="b-points">4 · Choose clean point</button>
+  <button id="b-recover" disabled>5 · Start clean recovery</button>
+  <button id="b-validate">6 · Validate</button>
+  <button class="primary" id="b-switch">7 · Switch over</button>
+  <button id="b-report">Drill report</button>
+  <span class="sp"></span>
+  <button class="small" id="b-eco">Open ESG Portal</button>
+  <button class="small" id="b-sea">Singapore replica</button>
+  <button class="small" id="b-vm">VM check</button>
+  <button class="small" id="b-fail">Region failover</button>
+  <button class="small" id="b-admin" title="Presenter tools">&#9881;</button>
+  <div id="admin" style="display:none; width:100%; gap:8px; flex-wrap:wrap; justify-content:flex-end">
+    <button class="small" id="b-check">Pre-check</button>
+    <button class="small" id="b-vmjob">VM restore job</button>
+    <button class="small" id="b-backup">Backup now</button>
+    <button class="small" id="b-failback">Fail back</button>
+    <button class="small" id="b-seed">Reset drill</button>
+    <button class="small" id="b-venue">Venue IP</button>
+    <button class="small" id="b-mode">Replay mode</button>
+  </div>
+</footer>
+<div class="modal" id="modal"><div class="mbox">
+  <h3>Choose the point to recover to</h3>
+  <p>Restoring the newest copy would bring the encryption back. Pick the moment just before the attack started.</p>
+  <div class="pts" id="pts"></div>
+  <div id="ptmsg"></div>
+</div></div>
+<script>
+const STEPS = [['Protect','1'],['Detect','2'],['Contain','3'],['Assess','4'],['Restore','5'],['Validate','6'],['Harden','7']];
+let ST = {}, LV = {}, URLS = {}, replay = false, sim = {}, chosen = null, points = null, CITY = {p: 'Jakarta', d: 'Singapore'};
+const $ = (id) => document.getElementById(id);
+const wib = (d) => new Date(d.getTime() + 7*3600e3).toISOString().substr(11, 8);
+const dur = (s) => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60; return (h ? h + ':' + String(m).padStart(2,'0') : m) + ':' + String(x).padStart(2,'0'); };
+const mins = (s) => { s = Math.round(s); return s < 60 ? s + ' s' : Math.floor(s/60) + ' min ' + (s%60) + ' s'; };
+
+function S() { return replay ? sim : ST; }
+function line(it) {
+  const c = $('console');
+  if (it.kind === 'metric') { onMetric(JSON.parse(it.msg)); return; }
+  const d = document.createElement('div'); d.className = 'ln ' + (it.kind || 'info');
+  const t = it.t ? wib(new Date(it.t)) : wib(new Date());
+  d.innerHTML = `<span class="tm">${t}</span><span class="m"></span>`; d.querySelector('.m').textContent = it.msg;
+  c.appendChild(d); c.scrollTop = c.scrollHeight;
+}
+function onMetric(m) {
+  if (m.attack_utc) { sim.attack_utc = replay ? new Date().toISOString() : m.attack_utc; sim.phase = 'attacked'; }
+  if (m.blocked !== undefined) { sim.blocked_n = m.blocked; sim.total_n = m.blocked + m.not_blocked; }
+  if (m.points) {
+    points = m.points;
+    if (replay) {
+      const a = sim.attack_utc ? new Date(sim.attack_utc).getTime() : Date.now();
+      const at = {clean: a - 45e3, during: a + 20e3, latest: Date.now()};
+      points = points.map(p => Object.assign({}, p, {utc: new Date(at[p.id] || a).toISOString()}));
+    }
+    showPoints();
+  }
+  if (m.rpo_seconds !== undefined) { sim.rpo_seconds = m.rpo_seconds; sim.validated_utc = new Date().toISOString(); }
+  if (m.back_utc) { sim.back_utc = replay ? new Date().toISOString() : m.back_utc; sim.phase = 'recovered'; }
+  if (m.failover_seconds !== undefined) { sim.failover_done = true; }
+}
+// Replay mode: derive the service tiles from the replayed story instead of the (unreachable) live endpoints.
+function simLive(s) {
+  const ph = s.phase || 'ready', hit = !!s.attack_utc && ph !== 'recovered';
+  const recs = 720 + Math.floor((Date.now() - (s.attack_utc ? new Date(s.attack_utc).getTime() : Date.now())) / 10e3);
+  const fd = {health: hit ? 'compromised' : 'ok', region: s.failover_done ? 'Southeast Asia - Singapore (DR)' : 'Indonesia Central - Jakarta',
+    db: {label: ph === 'recovered' ? 'Clean restore - ' + wib(new Date(s.chosen_point || Date.now())) + ' WIB' : (s.failover_done ? 'Promoted replica - Singapore' : 'Production database - Jakarta'),
+         records: hit ? 754 : recs, encrypted: hit ? 754 : 0}, files: {locked: hit ? 36 : 0}};
+  const sg = {health: s.attack_utc ? 'compromised' : 'ok'};
+  return {frontdoor: fd, singapore: sg};
+}
+async function run(action, args) {
+  const url = replay ? `/api/replay/${action}` : `/api/run/${action}`;
+  const r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({args: args || []})});
+  const j = await r.json();
+  if (j.error) { line({kind:'warn', msg: action + ': ' + j.error}); return; }
+  return new Promise((res) => {
+    const es = new EventSource(`/api/jobs/${j.job}/events`);
+    es.onmessage = (e) => line(JSON.parse(e.data));
+    es.addEventListener('done', () => { es.close(); res(); refresh(); });
+    es.onerror = () => { es.close(); res(); };
+  });
+}
+function showPoints() {
+  $('pts').innerHTML = points.map(p => `<div class="pt" data-id="${p.id}"><div class="w">${wib(new Date(p.utc))}</div><div class="lb">${p.label}</div><div class="nt">${p.note}</div></div>`).join('');
+  $('ptmsg').textContent = '';
+  document.querySelectorAll('.pt').forEach(el => el.onclick = () => {
+    const p = points.find(x => x.id === el.dataset.id);
+    if (!p.clean) { $('ptmsg').style.color = '#E05252'; $('ptmsg').textContent = 'That copy already contains encrypted records. Choose an earlier, clean point.'; return; }
+    chosen = p; sim.chosen_point = p.utc; $('ptmsg').style.color = '#3FB07A';
+    $('ptmsg').textContent = 'Clean point selected: ' + wib(new Date(p.utc)) + ' WIB';
+    setTimeout(() => { $('modal').classList.remove('on'); $('b-recover').disabled = false; line({kind:'step', msg:'Clean point chosen: ' + wib(new Date(p.utc)) + ' WIB'}); }, 900);
+  });
+  $('modal').classList.add('on');
+}
+function svc(name, status, detail, tag) {
+  const cls = status === 'ok' ? 'ok' : status === 'bad' ? 'bad' : status === 'warn' ? 'warn' : '';
+  const label = {ok:'RUNNING', bad:'COMPROMISED', warn:'DEGRADED', '':'UNKNOWN'}[cls];
+  return `<div class="svc ${cls}"><span class="dot"></span><div><div class="n">${name}${tag ? `<span class="tag">${tag}</span>` : ''}</div><div class="d">${detail}</div></div><span class="st">${label}</span></div>`;
+}
+function render() {
+  const s = S(), now = new Date();
+  $('now').textContent = wib(now);
+  const atk = s.attack_utc ? new Date(s.attack_utc) : null, back = s.back_utc ? new Date(s.back_utc) : null;
+  if (atk) {
+    const end = back || now; $('since').textContent = dur((end - atk)/1000);
+    $('since-s').textContent = back ? 'Back in business at ' + wib(back) + ' WIB' : 'Attack at ' + wib(atk) + ' WIB · recovering';
+    $('c1').className = 'cl ' + (back ? 'green' : 'red');
+    const left = 72*3600 - (now - atk)/1000; $('pdp').textContent = dur(left);
+    $('ransom').textContent = 'US$0 paid'; $('ransom-s').textContent = 'US$5,000,000 demanded in Bitcoin';
+  } else { $('since').textContent = '—'; $('since-s').textContent = 'No attack yet'; $('pdp').textContent = '72:00:00'; $('ransom').textContent = 'US$0'; $('ransom-s').textContent = 'Nothing demanded yet'; }
+  $('rpo').textContent = s.rpo_seconds !== undefined && s.rpo_seconds !== null ? mins(s.rpo_seconds) : '—';
+  const L = replay ? simLive(s) : LV;
+  const fd = L.frontdoor || {}, sg = L.singapore || {};
+  const ecoSt = fd.unreachable ? 'warn' : fd.health === 'ok' ? 'ok' : fd.health === 'compromised' ? 'bad' : 'warn';
+  const ecoD = fd.unreachable ? 'unreachable' : `${fd.region || ''} · ${(fd.db && fd.db.label) || ''} · ${((fd.db && fd.db.records) || 0).toLocaleString()} records` +
+    (fd.db && fd.db.encrypted ? ` · ${fd.db.encrypted.toLocaleString()} encrypted` : '') + (fd.files && fd.files.locked ? ` · ${fd.files.locked} files encrypted` : '');
+  const sgSt = sg.unreachable ? 'warn' : sg.health === 'ok' ? 'ok' : sg.health === 'compromised' ? 'bad' : 'warn';
+  const sgD = sg.unreachable ? 'unreachable' : (sg.health === 'compromised' ? 'Replication copied the attack within seconds' : 'In sync with ' + CITY.p + ' · read-only standby');
+  const ph = s.phase || 'ready';
+  const good = ph === 'recovered' || ph === 'ready';
+  const ill = (n) => svc(n, good ? 'ok' : (ph === 'restoring' ? 'warn' : 'bad'), good ? 'Operating normally' : (ph === 'restoring' ? 'Recovering in priority order' : 'Disrupted by the attack'), 'illustrative');
+  let gw = 'ok', gwD = 'Evidence file server and data gateway';
+  if (atk && !back) { gw = 'bad'; gwD = 'Files encrypted · clean copy restoring into the isolated clean room'; }
+  if (back) { gw = 'ok'; gwD = 'Clean copy restored from the last good backup'; }
+  $('services').innerHTML = svc('ESG Portal · ESG &amp; compliance', ecoSt, ecoD, 'live') + svc(CITY.d + ' DR replica', sgSt, sgD, 'live') +
+    svc('Gateway &amp; evidence server', atk ? gw : 'ok', gwD, 'live') + ill('Production reporting') + ill('Payroll &amp; HR') + ill('HSE documents') + ill('Email &amp; Teams');
+  const bn = s.blocked_n !== undefined ? s.blocked_n : (s.blocked ? s.blocked.length : undefined);
+  const tn = s.total_n !== undefined ? s.total_n : (s.blocked ? s.blocked.length + (s.not_blocked || []).length : undefined);
+  $('blocked').innerHTML = bn !== undefined && tn ? `<div style="margin-top:8px;font-size:22px;color:#7FE0A8;font-weight:700">${bn} of ${tn} attempts to destroy the backups were blocked</div>` : '';
+  const done = [true, !!atk, !!s.contained_utc, !!s.chosen_point, !!s.restore_started_utc, !!s.validated_utc, !!back];
+  const cur = done.indexOf(false);
+  $('steps').innerHTML = STEPS.map(([t, k], i) => `<div class="step ${done[i] ? 'done' : ''} ${i === cur ? 'cur' : ''}"><div class="k">${k}</div><div class="t">${t}</div></div>`).join('');
+}
+let autoReplay = false;
+async function refresh() {
+  let ro = false;
+  try { const r = await (await fetch('/api/state', {cache:'no-store'})).json(); ST = r.state || {}; LV = r.live || {}; URLS = r.urls || {}; ro = !!r.replay_only;
+        if (r.cities) { CITY = r.cities; $('b-sea').textContent = CITY.d + ' replica'; } } catch (e) {}
+  // No demo environment deployed: switch to Replay mode once, so every button plays back a real drill.
+  if (ro && !replay && !autoReplay) { autoReplay = true; $('b-mode').onclick(); line({kind:'info', msg:'No Azure environment deployed: Replay mode is on. Click the buttons 1 to 7 to replay a real drill.'}); }
+  if (!replay) sim = Object.assign({}, ST);
+  render();
+}
+$('b-attack').onclick = () => run('attack');
+$('b-destroy').onclick = () => run('destroy-backups');
+$('b-contain').onclick = () => { sim.contained_utc = new Date().toISOString(); run('contain'); };
+$('b-points').onclick = () => run('points');
+$('b-recover').onclick = async () => { $('b-recover').disabled = true; sim.restore_started_utc = new Date().toISOString(); sim.phase = 'restoring';
+  await run('recover', [chosen ? chosen.utc : '']); run('wait-restore'); };
+$('b-validate').onclick = () => run('validate');
+$('b-switch').onclick = () => run('switch');
+$('b-report').onclick = () => window.open('/report', '_blank');
+$('b-eco').onclick = () => (URLS.frontdoor || URLS.jakarta) ? window.open(URLS.frontdoor || URLS.jakarta, '_blank') : line({kind:'warn', msg:'No live ESG Portal: deploy the demo environment first (docs/03-setup.md).'});
+$('b-sea').onclick = () => URLS.singapore ? window.open(URLS.singapore, '_blank') : line({kind:'warn', msg:'No live standby site: deploy the demo environment first (docs/03-setup.md).'});
+$('b-vm').onclick = () => run('vm-check', [S().back_utc || S().vm_restored ? 'clean' : 'original']);
+$('b-vmjob').onclick = () => run('vm-job');
+$('b-fail').onclick = () => { if (confirm('Run the region failover? This stops ' + CITY.p + ' and promotes the ' + CITY.d + ' replica.')) run('failover'); };
+$('b-seed').onclick = () => { if (confirm('Reset the whole drill? Production returns to a clean baseline and restored copies are deleted.')) run('reset'); };
+$('b-check').onclick = () => run('check');
+$('b-backup').onclick = () => run('backup-now');
+$('b-failback').onclick = () => { if (confirm('Fail back to ' + CITY.p + ' and rebuild the ' + CITY.d + ' replica (10-15 minutes)?')) run('failback'); };
+$('b-admin').onclick = () => { const a = $('admin'); a.style.display = a.style.display === 'none' ? 'flex' : 'none'; };
+$('b-venue').onclick = () => run('venue');
+$('b-mode').onclick = () => { replay = !replay; sim = replay ? {phase:'ready'} : Object.assign({}, ST); $('mode').textContent = replay ? 'REPLAY' : 'LIVE'; $('mode').className = 'badge ' + (replay ? 'replay' : 'live'); render(); };
+refresh(); setInterval(refresh, 2500); setInterval(render, 1000);
+// Restore the console after a page reload (metrics are skipped: the state already holds them).
+fetch('/api/history', {cache:'no-store'}).then(r => r.json()).then(h => h.filter(it => it.kind !== 'metric').forEach(line)).catch(() => {});
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{"dt": 8.8, "t": "2026-12-16T12:23:31+00:00", "kind": "metric", "msg": "{\"points\": [{\"id\": \"clean\", \"utc\": \"2026-12-16T12:07:55+00:00\", \"label\": \"Last clean point\", \"note\": \"45 seconds before the encryption started\", \"clean\": true}, {\"id\": \"during\", \"utc\": \"2026-12-16T12:09:00+00:00\", \"label\": \"During the attack\", \"note\": \"records already being encrypted\", \"clean\": false}, {\"id\": \"latest\", \"utc\": \"2026-12-16T12:23:22+00:00\", \"label\": \"Latest\", \"note\": \"fully encrypted\", \"clean\": false}], \"vm_points\": 1, \"vm_clean\": \"2026-12-16T10:52:38.3056464Z\", \"earliest\": \"2026-12-16T10:47:17.058796+00:00\"}"}
+{"dt": 8.8, "t": "2026-12-16T12:23:31+00:00", "kind": "info", "msg": "Last clean point · 45 seconds before the encryption started"}
+{"dt": 8.8, "t": "2026-12-16T12:23:31+00:00", "kind": "info", "msg": "During the attack · records already being encrypted"}
+{"dt": 8.8, "t": "2026-12-16T12:23:31+00:00", "kind": "info", "msg": "Latest · fully encrypted"}
+{"dt": 8.8, "t": "2026-12-16T12:23:31+00:00", "kind": "info", "msg": "Gateway server: 1 backups in the vault, last clean one from earlier today"}

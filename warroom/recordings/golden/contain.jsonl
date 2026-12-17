@@ -1,0 +1,3 @@
+{"dt": 0.22, "t": "2026-12-16T12:22:53+00:00", "kind": "step", "msg": "Contain: revoke the stolen identity everywhere."}
+{"dt": 21.22, "t": "2026-12-16T12:23:14+00:00", "kind": "ok", "msg": "Revoked all 4 role assignments of the stolen identity"}
+{"dt": 28.47, "t": "2026-12-16T12:23:22+00:00", "kind": "ok", "msg": "Stolen identity sp-crdemo-itops: 4 role assignments revoked, 1 secret(s) deleted"}

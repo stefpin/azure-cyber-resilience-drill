@@ -1,0 +1,4 @@
+{"dt": 0.21, "t": "2026-12-16T12:23:36+00:00", "kind": "step", "msg": "Restore into the clean room from the point you chose"}
+{"dt": 17.71, "t": "2026-12-16T12:23:54+00:00", "kind": "ok", "msg": "Database point-in-time restore started in the clean room"}
+{"dt": 52.57, "t": "2026-12-16T12:24:29+00:00", "kind": "ok", "msg": "Gateway server restore started from its last clean backup into the isolated clean room"}
+{"dt": 54.29, "t": "2026-12-16T12:24:30+00:00", "kind": "ok", "msg": "Restored 36 evidence documents from the immutable archive; removed 37 encrypted files"}

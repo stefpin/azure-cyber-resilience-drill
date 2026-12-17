@@ -1,0 +1,6 @@
+{"dt": 0.21, "t": "2026-12-16T12:08:32+00:00", "kind": "step", "msg": "03:00 Sunday. An attacker logs in with a stolen IT-operations automation identity."}
+{"dt": 7.82, "t": "2026-12-16T12:08:40+00:00", "kind": "attack", "msg": "Read ESG Portal configuration: database admin password found in the app settings"}
+{"dt": 7.82, "t": "2026-12-16T12:08:40+00:00", "kind": "metric", "msg": "{\"attack_utc\": \"2026-12-16T12:08:40.556446+00:00\"}"}
+{"dt": 11.35, "t": "2026-12-16T12:08:44+00:00", "kind": "attack", "msg": "Encrypted 748 compliance records in the ESG Portal database and left a ransom note"}
+{"dt": 48.36, "t": "2026-12-16T12:09:21+00:00", "kind": "attack", "msg": "Ransomware on the gateway server: 93 server files and 36 evidence documents encrypted"}
+{"dt": 48.37, "t": "2026-12-16T12:09:21+00:00", "kind": "step", "msg": "Attack complete. ESG Portal is running on encrypted data."}

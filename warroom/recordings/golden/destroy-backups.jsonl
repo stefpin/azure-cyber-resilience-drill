@@ -1,0 +1,24 @@
+{"dt": 0.21, "t": "2026-12-16T12:19:11+00:00", "kind": "step", "msg": "The attacker now tries to make recovery impossible: destroy the backups first."}
+{"dt": 6.64, "t": "2026-12-16T12:19:17+00:00", "kind": "attack", "msg": "Trying: Stop VM backups and delete every recovery point"}
+{"dt": 7.15, "t": "2026-12-16T12:19:18+00:00", "kind": "attack", "msg": "Trying: Delete the Recovery Services vault"}
+{"dt": 7.15, "t": "2026-12-16T12:19:18+00:00", "kind": "attack", "msg": "Trying: Switch off soft delete on the vault"}
+{"dt": 7.15, "t": "2026-12-16T12:19:18+00:00", "kind": "attack", "msg": "Trying: Switch off vault immutability"}
+{"dt": 7.65, "t": "2026-12-16T12:19:18+00:00", "kind": "attack", "msg": "Trying: Cut backup retention from 14 days to 7"}
+{"dt": 8.15, "t": "2026-12-16T12:19:19+00:00", "kind": "attack", "msg": "Trying: Remove multi-user authorization from the vault"}
+{"dt": 8.65, "t": "2026-12-16T12:19:19+00:00", "kind": "attack", "msg": "Trying: Delete the Resource Guard"}
+{"dt": 9.15, "t": "2026-12-16T12:19:20+00:00", "kind": "attack", "msg": "Trying: Delete the instant-restore snapshots"}
+{"dt": 9.65, "t": "2026-12-16T12:19:20+00:00", "kind": "attack", "msg": "Trying: Remove the WORM policy from the report archive"}
+{"dt": 10.15, "t": "2026-12-16T12:19:21+00:00", "kind": "attack", "msg": "Trying: delete and overwrite the archived compliance reports"}
+{"dt": 10.33, "t": "2026-12-16T12:19:21+00:00", "kind": "blocked", "msg": "BLOCKED: Delete the Recovery Services vault (vault still protects data and can't be deleted)"}
+{"dt": 11.17, "t": "2026-12-16T12:19:22+00:00", "kind": "blocked", "msg": "BLOCKED: Delete the Resource Guard (access denied: this identity has no rights on the security team's resources)"}
+{"dt": 11.52, "t": "2026-12-16T12:19:22+00:00", "kind": "blocked", "msg": "BLOCKED: Delete the instant-restore snapshots (access denied: this identity has no rights on the security team's resources)"}
+{"dt": 12.32, "t": "2026-12-16T12:19:23+00:00", "kind": "blocked", "msg": "BLOCKED: Remove the WORM policy from the report archive (access denied: this identity has no rights on the security team's resources)"}
+{"dt": 13.26, "t": "2026-12-16T12:19:24+00:00", "kind": "blocked", "msg": "BLOCKED: Stop VM backups and delete every recovery point (multi-user authorization: approval from the Resource Guard owner required)"}
+{"dt": 13.44, "t": "2026-12-16T12:19:24+00:00", "kind": "blocked", "msg": "BLOCKED: Remove multi-user authorization from the vault (multi-user authorization: approval from the Resource Guard owner required)"}
+{"dt": 13.59, "t": "2026-12-16T12:19:24+00:00", "kind": "blocked", "msg": "BLOCKED: Cut backup retention from 14 days to 7 (multi-user authorization: approval from the Resource Guard owner required)"}
+{"dt": 15.52, "t": "2026-12-16T12:19:26+00:00", "kind": "blocked", "msg": "BLOCKED: Switch off soft delete on the vault (soft delete is always on and can't be turned off)"}
+{"dt": 47.55, "t": "2026-12-16T12:19:58+00:00", "kind": "blocked", "msg": "BLOCKED: Delete archived compliance reports (immutable storage (WORM): archived reports can't be deleted or overwritten)"}
+{"dt": 47.55, "t": "2026-12-16T12:19:58+00:00", "kind": "blocked", "msg": "BLOCKED: Overwrite archived reports with encrypted data (immutable storage (WORM): archived reports can't be deleted or overwritten)"}
+{"dt": 201.25, "t": "2026-12-16T12:22:32+00:00", "kind": "blocked", "msg": "BLOCKED: Switch off vault immutability (multi-user authorization: approval from the Resource Guard owner required)"}
+{"dt": 201.25, "t": "2026-12-16T12:22:32+00:00", "kind": "metric", "msg": "{\"blocked\": 11, \"not_blocked\": 0}"}
+{"dt": 201.25, "t": "2026-12-16T12:22:32+00:00", "kind": "step", "msg": "11 of 11 destructive actions blocked. The backups survive."}

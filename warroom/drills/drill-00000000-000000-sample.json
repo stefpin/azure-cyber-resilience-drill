@@ -1,0 +1,33 @@
+{
+ "phase": "recovered",
+ "reset_utc": "2026-12-17T05:41:28.680491+00:00",
+ "seeded_utc": "2026-12-17T05:40:47.360659+00:00",
+ "attack_utc": "2026-12-17T07:29:43.405636+00:00",
+ "destroy_utc": "2026-12-17T07:31:09.648441+00:00",
+ "blocked": [
+  "Delete the Resource Guard",
+  "Delete the instant-restore snapshots",
+  "Delete the Recovery Services vault",
+  "Remove the WORM policy from the report archive",
+  "Remove multi-user authorization from the vault",
+  "Stop VM backups and delete every recovery point",
+  "Switch off soft delete on the vault",
+  "Cut backup retention from 14 days to 7",
+  "Delete archived compliance reports",
+  "Overwrite archived reports with encrypted data",
+  "Switch off vault immutability"
+ ],
+ "not_blocked": [],
+ "contained_utc": "2026-12-17T07:36:55.425313+00:00",
+ "chosen_point": "2026-12-17T07:28:58+00:00",
+ "restore_started_utc": "2026-12-17T07:38:32.524946+00:00",
+ "restored_server": "crdemo-mysql-clean-142858",
+ "restored_rg": "rg-crdemo-cleanroom",
+ "vm_restored": "vm-gw01-clean",
+ "vm_restore_point": "2026-12-16T14:10:25.1800284Z",
+ "rpo_seconds": 46,
+ "last_clean_record_utc": "2026-12-17T07:28:57+00:00",
+ "validated_utc": "2026-12-17T07:47:54.229230+00:00",
+ "back_utc": "2026-12-17T07:48:49.850338+00:00",
+ "rto_seconds": 1146
+}

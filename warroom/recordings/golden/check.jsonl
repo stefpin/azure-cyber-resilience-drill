@@ -1,0 +1,10 @@
+{"dt": 0.33, "t": "2026-12-17T06:20:59+00:00", "kind": "step", "msg": "Pre-demo check"}
+{"dt": 0.69, "t": "2026-12-17T06:21:00+00:00", "kind": "ok", "msg": "GO   idc: ok, db crdemo-mysql-idc-x7k2q, 960 records, files 36, archive 72"}
+{"dt": 2.08, "t": "2026-12-17T06:21:01+00:00", "kind": "ok", "msg": "GO   sea: ok, db crdemo-mysql-sea5-x7k2q, 961 records, files 36, archive 72"}
+{"dt": 3.6, "t": "2026-12-17T06:21:03+00:00", "kind": "ok", "msg": "GO   Front Door serves Indonesia Central - Jakarta"}
+{"dt": 10.01, "t": "2026-12-17T06:21:09+00:00", "kind": "ok", "msg": "GO   Gateway server: 2 recovery points, newest 21:10:25 WIB (16.2 h old)"}
+{"dt": 13.79, "t": "2026-12-17T06:21:13+00:00", "kind": "ok", "msg": "GO   Attacker identity has 4 of 4 role assignments"}
+{"dt": 17.43, "t": "2026-12-17T06:21:16+00:00", "kind": "ok", "msg": "GO   Attacker CLI profile signed in (secret verified with Microsoft Entra)"}
+{"dt": 23.8, "t": "2026-12-17T06:21:23+00:00", "kind": "ok", "msg": "GO   Clean room empty (0 VMs, 0 databases)"}
+{"dt": 29.65, "t": "2026-12-17T06:21:29+00:00", "kind": "ok", "msg": "GO   War room state: ready"}
+{"dt": 29.65, "t": "2026-12-17T06:21:29+00:00", "kind": "step", "msg": "GO: 8 of 8 checks passed"}

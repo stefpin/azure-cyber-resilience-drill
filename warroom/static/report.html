@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cyber-recovery drill report - ESG Portal demo app</title>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root { --navy:#0A4364; --navy2:#062C42; --gold:#D6AC58; --goldt:#F7EEDB; --ice:#EEF3F7; --ok:#1F8A57; --bad:#C0392B; --mut:#5B7385; --line:#D5DEE5; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:'PT Sans','Segoe UI',sans-serif; color:#14283A; background:#E9EEF2; }
+.page { width:1120px; margin:18px auto; background:#fff; padding:28px 36px 22px; box-shadow:0 2px 14px rgba(0,0,0,.12); }
+header { display:flex; align-items:center; gap:18px; border-bottom:3px solid var(--gold); padding-bottom:12px; }
+header .arlogo { height:66px; display:block; }
+header h1 { margin:0; font-size:27px; color:var(--navy); }
+header .sub { color:var(--mut); font-size:15px; margin-top:2px; }
+header .stamp { margin-left:auto; text-align:right; font-size:14px; color:var(--mut); }
+header .stamp b { display:block; color:var(--navy); font-size:16px; }
+.cobrand { display:inline-flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:7px; padding:5px 11px; margin-top:7px; }
+.cobrand .ms { height:17px; display:block; }
+.cobrand .sep { width:1px; height:20px; background:var(--line); }
+.cobrand .az { display:flex; align-items:center; gap:6px; color:var(--navy); font-weight:700; font-size:12.5px; white-space:nowrap; }
+.cobrand .az img { height:19px; display:block; }
+.demo { display:inline-block; background:var(--goldt); color:#7A5A12; font-weight:700; font-size:12px; letter-spacing:1px; padding:3px 9px; border-radius:4px; margin-top:6px; }
+.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:18px 0 16px; }
+.k { border:1px solid var(--line); border-radius:8px; padding:12px 14px; border-top:5px solid var(--navy); }
+.k.g { border-top-color:var(--ok); } .k.y { border-top-color:var(--gold); }
+.k .l { font-size:13px; text-transform:uppercase; letter-spacing:1.3px; color:var(--mut); font-weight:700; }
+.k .v { font-size:34px; font-weight:700; color:var(--navy); margin-top:2px; font-variant-numeric:tabular-nums; }
+.k .t { font-size:14px; color:var(--mut); }
+.k .t b { color:var(--ok); }
+.cols { display:grid; grid-template-columns: 1.05fr 1fr; gap:22px; }
+h2 { font-size:15px; text-transform:uppercase; letter-spacing:2px; color:var(--navy); margin:0 0 8px; border-left:4px solid var(--gold); padding-left:8px; }
+table { width:100%; border-collapse:collapse; font-size:15px; }
+td { padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+td.tm { width:92px; font-weight:700; color:var(--navy); font-variant-numeric:tabular-nums; white-space:nowrap; }
+td.dl { width:86px; color:var(--mut); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+ul { margin:0; padding-left:0; list-style:none; font-size:15px; }
+li { padding:5px 0 5px 26px; position:relative; border-bottom:1px solid var(--line); }
+li::before { content:''; position:absolute; left:4px; top:10px; width:12px; height:12px; border-radius:3px; background:var(--ok); }
+li.x::before { background:var(--bad); }
+li small { color:var(--mut); }
+.controls li::before { background:var(--navy); }
+.sec { margin-bottom:16px; }
+.foot { margin-top:14px; padding-top:10px; border-top:1px solid var(--line); font-size:13px; color:var(--mut); display:flex; gap:20px; }
+.foot b { color:var(--navy); }
+.next { background:var(--ice); border-radius:8px; padding:10px 14px; font-size:15px; margin-top:12px; }
+.next b { color:var(--navy); }
+.tools { width:1120px; margin:0 auto; text-align:right; padding-top:10px; }
+.tools button { font-family:inherit; font-size:15px; font-weight:700; background:var(--navy); color:#fff; border:0; border-radius:6px; padding:9px 16px; cursor:pointer; }
+.empty { color:var(--mut); font-style:italic; }
+@media print { body { background:#fff; } .page { box-shadow:none; margin:0; width:auto; } .tools { display:none; } @page { size:A4 landscape; margin:10mm; } }
+</style>
+</head>
+<body>
+<div class="tools"><button onclick="window.print()">Print or save as PDF</button></div>
+<div class="page">
+  <header>
+    <img class="arlogo" src="/static/brand/contoso-logo.png" alt="Contoso Mining (fictional company)">
+    <div>
+      <h1>Cyber-recovery drill report</h1>
+      <div class="sub">ESG Portal demo app on Microsoft Azure · Jakarta, with Singapore for disaster recovery</div>
+      <span class="demo">DEMO · SYNTHETIC DATA · FICTIONAL COMPANY</span>
+    </div>
+    <div class="stamp"><b id="date">-</b><span style="white-space:nowrap">Cyber Recovery War Room</span><br>
+      <span class="cobrand"><span class="az">Powered by Microsoft Azure</span></span>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="k y"><div class="l">Data lost (RPO)</div><div class="v" id="rpo">-</div><div class="t" id="rpo-t">Target (cyber, business-critical tier): within 24 hours</div></div>
+    <div class="k g"><div class="l">Back in business (RTO)</div><div class="v" id="rto">-</div><div class="t" id="rto-t">Target (cyber, business-critical tier): within 72 hours</div></div>
+    <div class="k"><div class="l">Attempts to destroy backups</div><div class="v" id="blk">-</div><div class="t" id="blk-t">blocked by design</div></div>
+    <div class="k g"><div class="l">Ransom paid</div><div class="v">US$0</div><div class="t" id="pdp">Facts ready for the 72-hour UU PDP report</div></div>
+  </section>
+
+  <div class="cols">
+    <div>
+      <section class="sec"><h2>Timeline (WIB)</h2><table id="tl"></table></section>
+      <section class="sec"><h2>What the attacker tried with stolen admin rights</h2><ul id="att"></ul></section>
+    </div>
+    <div>
+      <section class="sec"><h2>Controls that held</h2>
+        <ul class="controls">
+          <li><b>Immutable backup vault</b><br><small>Recovery points can't be deleted or shortened before they expire. Unlocked in this demo so it can be removed; locked in production.</small></li>
+          <li><b>Soft delete, always on</b><br><small>Deleted backups stay recoverable for 14 days at no extra cost; nobody can switch it off.</small></li>
+          <li><b>Multi-user authorization (Resource Guard)</b><br><small>Critical backup changes need approval from a separate security owner. In production the guard sits in a separate subscription or tenant.</small></li>
+          <li><b>Immutable report archive (WORM)</b><br><small>Archived compliance evidence can't be overwritten or deleted, even with valid credentials.</small></li>
+          <li><b>Isolated clean room</b><br><small>Restores land in a network with no inbound access and no internet egress, and are checked before users return.</small></li>
+          <li><b>Point-in-time database restore</b><br><small>The operator picked the last clean moment, seconds before the encryption began.</small></li>
+          <li><b>Zone-redundant storage and a second region</b><br><small>Vault and data survive the loss of a datacentre; a Singapore replica covers the loss of the region.</small></li>
+        </ul>
+      </section>
+      <div class="next" id="next"><b>Next step:</b> run the same drill on your real application in a proof of value, measure RPO and RTO against your own targets, and keep the report as audit evidence.</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span><b>Restored database:</b> <span id="srv">-</span></span>
+    <span><b>Gateway server:</b> <span id="vm">-</span></span>
+    <span><b>Region failover:</b> <span id="fo">not run</span></span>
+  </div>
+  <div class="foot" style="border:0;margin-top:2px;padding-top:0">Demo app with synthetic data. Times for a real application depend on data volume and the runbook, and should be measured in a proof of value. Targets are illustrative tiers, to be confirmed in a business impact analysis.</div>
+</div>
+<script>
+const wib = (s) => s ? new Date(new Date(s).getTime() + 7*3600e3).toISOString().substr(11, 8) : '-';
+const day = (s) => new Date(new Date(s).getTime() + 7*3600e3).toISOString().substr(0, 10);
+const dur = (s) => { s = Math.round(s); if (s < 60) return s + ' s'; const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60; return h ? `${h} h ${m} min` : `${m} min ${x} s`; };
+const since = (a, b) => (a && b) ? '+' + dur((new Date(b) - new Date(a)) / 1000) : '';
+fetch('/api/drill', {cache:'no-store'}).then(r => r.json()).then(({state: s, current: cur}) => {
+  if (!s.failover_seconds && cur && cur.failover_seconds) s.failover_seconds = cur.failover_seconds;
+  const a = s.attack_utc;
+  document.getElementById('date').textContent = a ? day(a) : 'No drill yet';
+  if (s.rpo_seconds != null) { document.getElementById('rpo').textContent = dur(s.rpo_seconds); document.getElementById('rpo-t').innerHTML = '<b>Within target</b> (cyber, business-critical tier: 24 hours)'; }
+  if (s.rto_seconds != null) { document.getElementById('rto').textContent = dur(s.rto_seconds); document.getElementById('rto-t').innerHTML = '<b>Within target</b> (cyber, business-critical tier: 72 hours)'; }
+  const b = s.blocked || [], nb = s.not_blocked || [];
+  if (b.length + nb.length) { document.getElementById('blk').textContent = `${b.length} of ${b.length + nb.length}`; document.getElementById('blk-t').textContent = nb.length ? `${nb.length} not blocked - review` : 'all blocked by design'; }
+  if (a && s.back_utc) document.getElementById('pdp').textContent = `Facts and timeline ready ${dur((new Date(s.back_utc) - new Date(a)) / 1000)} into the 72-hour UU PDP window`;
+  const rows = [
+    [s.attack_utc, 'Attack: stolen IT-operations identity encrypts the compliance database and evidence files'],
+    [s.destroy_utc, `Attacker tries to destroy the backups: ${b.length} attempts blocked`],
+    [s.contained_utc, 'Contained: all rights of the stolen identity revoked, its secret deleted'],
+    [s.restore_started_utc, `Clean recovery started from the last clean point (data as of ${wib(s.chosen_point)}): database, gateway server and evidence files`],
+    [s.validated_utc, `Restored data validated: no encrypted records, no ransom note${s.last_clean_record_utc ? ', last record ' + wib(s.last_clean_record_utc) : ''}`],
+    [s.back_utc, 'Back in business: ESG Portal serves users from the clean copy'],
+  ];
+  document.getElementById('tl').innerHTML = rows.filter(r => r[0]).map(r => `<tr><td class="tm">${wib(r[0])}</td><td>${r[1]}</td><td class="dl">${since(a, r[0])}</td></tr>`).join('') ||
+    '<tr><td class="empty">No drill recorded yet.</td></tr>';
+  document.getElementById('att').innerHTML = b.map(x => `<li>${x} <small>- blocked</small></li>`).join('') + nb.map(x => `<li class="x">${x} <small>- not blocked</small></li>`).join('') ||
+    '<li class="empty" style="padding-left:0">No attempts recorded yet.</li>';
+  document.getElementById('srv').textContent = s.restored_server ? `${s.restored_server} (point in time ${wib(s.chosen_point)} WIB)` : '-';
+  document.getElementById('vm').textContent = s.vm_restored ? `${s.vm_restored} from backup taken ${wib(s.vm_restore_point)} WIB, in the clean room` : '-';
+  if (s.failover_seconds) document.getElementById('fo').textContent = `Jakarta to Singapore in ${dur(s.failover_seconds)} (target for an outage: 4 hours)`;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{"dt": 0.22, "t": "2026-12-16T12:31:58+00:00", "kind": "step", "msg": "Promote the clean copy to recovery production and switch users over."}
+{"dt": 10.08, "t": "2026-12-16T12:32:08+00:00", "kind": "ok", "msg": "ESG Portal now points at the clean database"}
+{"dt": 16.29, "t": "2026-12-16T12:32:14+00:00", "kind": "info", "msg": "Waiting for the app to come back on the clean database (crdemo-mysql-idc-x7k2q, compromised)"}
+{"dt": 22.4, "t": "2026-12-16T12:32:20+00:00", "kind": "info", "msg": "Waiting for the app to come back on the clean database (crdemo-mysql-idc-x7k2q, compromised)"}
+{"dt": 28.93, "t": "2026-12-16T12:32:26+00:00", "kind": "info", "msg": "Waiting for the app to come back on the clean database (crdemo-mysql-idc-x7k2q, compromised)"}
+{"dt": 35.19, "t": "2026-12-16T12:32:33+00:00", "kind": "info", "msg": "Waiting for the app to come back on the clean database (crdemo-mysql-idc-x7k2q, compromised)"}
+{"dt": 42.96, "t": "2026-12-16T12:32:40+00:00", "kind": "metric", "msg": "{\"back_utc\": \"2026-12-16T12:32:40.964450+00:00\", \"rto_seconds\": 1440}"}
+{"dt": 42.96, "t": "2026-12-16T12:32:40+00:00", "kind": "ok", "msg": "Back in business: 745 verified records, files intact"}

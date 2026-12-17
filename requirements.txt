@@ -1,0 +1,5 @@
+# Python packages for the war room and the drill engine (run on your own computer).
+# Install:  python -m pip install -r requirements.txt
+flask>=3.0
+pymysql>=1.1
+certifi>=2024.2.2
